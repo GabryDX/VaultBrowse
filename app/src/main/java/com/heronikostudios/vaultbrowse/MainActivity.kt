@@ -1833,6 +1833,26 @@ class MainActivity : AppCompatActivity() {
             sheetDialog.dismiss()
         }
 
+        val matchedPlatform = platformManager.findMatchingPlatform(polishedUrl)
+        val activePlatformId = tabManager.activeTab?.platform?.id
+        if (matchedPlatform != null && matchedPlatform.id != activePlatformId) {
+            sheetBinding.cardPlatformProfile.visibility = View.VISIBLE
+            sheetBinding.ivPlatformProfileIcon.setImageResource(matchedPlatform.iconResId)
+            sheetBinding.tvPlatformProfileTitle.text = getString(R.string.option_open_in_platform, matchedPlatform.name)
+            sheetBinding.tvPlatformProfileDesc.text = getString(R.string.desc_open_in_platform, matchedPlatform.name)
+            try {
+                sheetBinding.cardPlatformProfile.strokeColor = Color.parseColor(matchedPlatform.accentColor)
+            } catch (_: Exception) {
+                sheetBinding.cardPlatformProfile.strokeColor = ContextCompat.getColor(this, R.color.accent)
+            }
+            sheetBinding.cardPlatformProfile.setOnClickListener {
+                sheetDialog.dismiss()
+                openPlatformInNewTab(matchedPlatform, polishedUrl, isEphemeral = false)
+            }
+        } else {
+            sheetBinding.cardPlatformProfile.visibility = View.GONE
+        }
+
         sheetBinding.cardStandardBrowser.setOnClickListener {
             sheetDialog.dismiss()
             ExternalBrowserHelper.openInStandardBrowser(this, polishedUrl)
