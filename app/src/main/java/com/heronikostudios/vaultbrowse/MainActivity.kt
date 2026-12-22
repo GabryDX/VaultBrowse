@@ -1803,7 +1803,9 @@ class MainActivity : AppCompatActivity() {
         } else {
             val mode = platformManager.getDefaultExternalBrowserMode()
             if (mode == "incognito") {
-                ExternalBrowserHelper.openInIncognitoBrowser(this, polishedUrl)
+                if (!ExternalBrowserHelper.openInIncognitoBrowser(this, polishedUrl)) {
+                    openExternalInBurnerTab(polishedUrl)
+                }
             } else {
                 ExternalBrowserHelper.openInStandardBrowser(this, polishedUrl)
             }
@@ -1864,7 +1866,9 @@ class MainActivity : AppCompatActivity() {
 
         sheetBinding.cardIncognitoBrowser.setOnClickListener {
             sheetDialog.dismiss()
-            ExternalBrowserHelper.openInIncognitoBrowser(this, polishedUrl)
+            if (!ExternalBrowserHelper.openInIncognitoBrowser(this, polishedUrl)) {
+                openExternalInBurnerTab(polishedUrl)
+            }
         }
 
         sheetBinding.cardBurnerTab.setOnClickListener {

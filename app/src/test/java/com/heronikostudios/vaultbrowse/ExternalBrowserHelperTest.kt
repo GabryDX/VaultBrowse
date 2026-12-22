@@ -1,6 +1,7 @@
 package com.heronikostudios.vaultbrowse
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -8,13 +9,24 @@ import org.junit.Test
 class ExternalBrowserHelperTest {
 
     @Test
-    fun knownPrivacyBrowsers_containsMajorPrivacyEngines() {
+    fun knownPrivacyBrowsers_containsOnlyAlwaysPrivateBrowsers() {
         val browsers = ExternalBrowserHelper.KNOWN_PRIVACY_BROWSERS
         assertTrue(browsers.contains("org.mozilla.focus"))
         assertTrue(browsers.contains("org.mozilla.klar"))
         assertTrue(browsers.contains("com.duckduckgo.mobile.android"))
         assertTrue(browsers.contains("org.torproject.torbrowser"))
-        assertTrue(browsers.contains("com.brave.browser"))
+        // Regular Chromium browsers ignore third-party incognito extras
+        assertFalse(browsers.contains("com.brave.browser"))
+        assertFalse(browsers.contains("org.bromite.bromite"))
+        assertFalse(browsers.contains("org.ungoogled.chromium"))
+    }
+
+    @Test
+    fun firefoxPrivateIntentBrowsers_containsMajorGeckoBrowsers() {
+        val firefoxBrowsers = ExternalBrowserHelper.FIREFOX_PRIVATE_INTENT_BROWSERS
+        assertTrue(firefoxBrowsers.contains("org.mozilla.firefox"))
+        assertTrue(firefoxBrowsers.contains("org.mozilla.fenix"))
+        assertTrue(firefoxBrowsers.contains("us.spotco.fennec_dos"))
     }
 
     @Test

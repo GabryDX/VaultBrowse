@@ -193,4 +193,5 @@
     <string name="desc_open_in_platform">Open directly in your isolated %s container</string>
     <string name="label_pull_to_refresh">Pull-to-Refresh</string>
     <string name="desc_pull_to_refresh">Swipe down from the top to reload (stricter vertical gesture)</string>
+    <string name="toast_incognito_fallback_burner">No incognito-compatible external browser found (Chrome/Vanadium/Brave ignore incognito intents). Opening in Burner Tab.</string>
 </resources>
