@@ -19,7 +19,7 @@ Guidelines and architectural reference for AI coding agents working on **VaultBr
 Run from the repository root:
 
 ```bash
-# Run unit tests (111 tests across 15 suites) and Android lint
+# Run unit tests (114 tests across 15 suites) and Android lint
 ./gradlew testDebugUnitTest lintDebug --no-daemon
 
 # Build debug APK

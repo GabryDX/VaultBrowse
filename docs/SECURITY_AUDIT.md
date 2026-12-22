@@ -5,7 +5,7 @@
 **Repository:** `https://github.com/GabryDX/VaultBrowse`  
 **Audit Date:** December 2, 2026  
 **Auditor / Framework:** Static Application Security Testing (SAST) & OWASP Mobile Application Security Verification Standard (MASVS v2.0)  
-**Security Status:** **Hardened & Verified (0 High / 0 Medium Vulnerabilities — 111/111 Unit Tests Passing)**  
+**Security Status:** **Hardened & Verified (0 High / 0 Medium Vulnerabilities — 114/114 Unit Tests Passing)**  
 
 ---
 
@@ -313,19 +313,21 @@ The security configuration and unit assertions were verified using the project b
 ./gradlew testDebugUnitTest lintDebug assembleRelease
 ```
 
-### Complete Test Suite Execution Output (111 Tests / 15 Suites)
+### Complete Test Suite Execution Output (114 Tests / 15 Suites)
 
 ```
 <testsuite name="com.heronikostudios.vaultbrowse.ClipboardHelperTest" tests="2" skipped="0" failures="0" errors="0">
   <testcase name="autoClearDelay_isSixtySeconds"/>
   <testcase name="shouldClearClip_matchesOnlyIdenticalNonEmptyText"/>
 </testsuite>
-<testsuite name="com.heronikostudios.vaultbrowse.DeepLinkHelperTest" tests="5" skipped="0" failures="0" errors="0">
+<testsuite name="com.heronikostudios.vaultbrowse.DeepLinkHelperTest" tests="7" skipped="0" failures="0" errors="0">
   <testcase name="extractEmbeddedWebUrl_aliexpressGotoWithUrlParam"/>
   <testcase name="extractEmbeddedWebUrl_targetUrlParam"/>
   <testcase name="extractEmbeddedWebUrl_aliexpressItemPath"/>
   <testcase name="extractEmbeddedWebUrl_embeddedHttpsFallback"/>
   <testcase name="extractEmbeddedWebUrl_nonHttpReturnsNull"/>
+  <testcase name="unwrapRedirectShim_instagramAndFacebookAndReddit"/>
+  <testcase name="unwrapRedirectShim_youtubeAndNormalUrls"/>
 </testsuite>
 <testsuite name="com.heronikostudios.vaultbrowse.DownloadHelperTest" tests="11" skipped="0" failures="0" errors="0">
   <testcase name="resolveFileName_appendsInferredExtensionToCustomFileName"/>
@@ -340,8 +342,9 @@ The security configuration and unit assertions were verified using the project b
   <testcase name="inferMediaFormat_fallsBackToIsImage"/>
   <testcase name="inferMediaFormat_detectsQueryParams"/>
 </testsuite>
-<testsuite name="com.heronikostudios.vaultbrowse.ExternalBrowserHelperTest" tests="4" skipped="0" failures="0" errors="0">
-  <testcase name="knownPrivacyBrowsers_containsMajorPrivacyEngines"/>
+<testsuite name="com.heronikostudios.vaultbrowse.ExternalBrowserHelperTest" tests="5" skipped="0" failures="0" errors="0">
+  <testcase name="knownPrivacyBrowsers_containsOnlyAlwaysPrivateBrowsers"/>
+  <testcase name="firefoxPrivateIntentBrowsers_containsMajorGeckoBrowsers"/>
   <testcase name="incognitoConstants_matchIndustryStandards"/>
   <testcase name="createStandardBrowserIntent_createsValidIntent"/>
   <testcase name="createIncognitoBrowserIntent_createsValidIntentWithExtras"/>
@@ -464,7 +467,7 @@ The security configuration and unit assertions were verified using the project b
 - **SARIF Results:** `app/build/reports/lint-results-debug.sarif`
 - **Security Vulnerabilities:** **0**
 - **Correctness Warnings:** **0**
-- **Unit Test Coverage:** **111/111 Tests Passing (100%)**
+- **Unit Test Coverage:** **114/114 Tests Passing (100%)**
 
 ---
 
