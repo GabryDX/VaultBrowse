@@ -1369,6 +1369,25 @@ class MainActivity : AppCompatActivity() {
                     return false
                 }
 
+                // Unwrap outbound platform redirect shims (l.instagram.com, l.facebook.com, out.reddit.com, etc.)
+                // BEFORE loading them in the WebView so the current page stays intact and scrollable.
+                if (scheme == "http" || scheme == "https") {
+                    val unwrapped = DeepLinkHelper.unwrapRedirectShim(url)
+                    if (unwrapped != null) {
+                        val safeUnwrapped = if (unwrapped.startsWith("http://", ignoreCase = true)) {
+                            "https://" + unwrapped.removePrefix("http://").removePrefix("HTTP://")
+                        } else {
+                            unwrapped
+                        }
+                        if (platform.isDomainAllowed(safeUnwrapped)) {
+                            view.loadUrl(safeUnwrapped)
+                        } else {
+                            handleExternalUrl(safeUnwrapped)
+                        }
+                        return true
+                    }
+                }
+
                 // If it is an allowed web URL within the platform sandbox, continue loading in WebView (upgrading HTTP to HTTPS)
                 if ((scheme == "http" || scheme == "https") && platform.isDomainAllowed(url)) {
                     if (scheme == "http") {

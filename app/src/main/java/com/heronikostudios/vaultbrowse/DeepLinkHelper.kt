@@ -23,6 +23,78 @@ object DeepLinkHelper {
         "back_url"
     )
 
+    private val REDIRECT_SHIM_PARAM_KEYS = mapOf(
+        "l.instagram.com" to setOf("u"),
+        "l.facebook.com" to setOf("u"),
+        "lm.facebook.com" to setOf("u"),
+        "l.messenger.com" to setOf("u"),
+        "l.threads.net" to setOf("u"),
+        "out.reddit.com" to setOf("url"),
+        "www.youtube.com" to setOf("q"),
+        "youtube.com" to setOf("q"),
+        "www.linkedin.com" to setOf("url"),
+        "linkedin.com" to setOf("url"),
+        "www.tiktok.com" to setOf("target"),
+        "tiktok.com" to setOf("target"),
+        "www.pinterest.com" to setOf("url"),
+        "pinterest.com" to setOf("url"),
+        "www.google.com" to setOf("q", "url"),
+        "google.com" to setOf("q", "url")
+    )
+
+    private val PATH_RESTRICTED_SHIMS = mapOf(
+        "www.youtube.com" to "/redirect",
+        "youtube.com" to "/redirect",
+        "www.linkedin.com" to "/redir/redirect",
+        "linkedin.com" to "/redir/redirect",
+        "www.tiktok.com" to "/link/",
+        "tiktok.com" to "/link/",
+        "www.pinterest.com" to "/offsite",
+        "pinterest.com" to "/offsite",
+        "www.google.com" to "/url",
+        "google.com" to "/url"
+    )
+
+    /**
+     * Unwraps known platform outbound redirect shims (e.g. l.instagram.com/?u=...,
+     * l.facebook.com/l.php?u=..., out.reddit.com/...?url=..., youtube.com/redirect?q=...)
+     * so the WebView never navigates onto a blank/stuck tracking shim before opening
+     * an external link or showing the External Link chooser.
+     */
+    fun unwrapRedirectShim(rawUrl: String): String? {
+        if (!isValidHttpUrl(rawUrl)) return null
+        val uri = try {
+            java.net.URI(rawUrl)
+        } catch (_: Exception) {
+            return null
+        }
+        val host = uri.host?.lowercase() ?: return null
+        val paramKeys = REDIRECT_SHIM_PARAM_KEYS[host] ?: return null
+        val requiredPath = PATH_RESTRICTED_SHIMS[host]
+        if (requiredPath != null) {
+            val path = uri.rawPath?.lowercase() ?: return null
+            if (!path.startsWith(requiredPath)) return null
+        }
+        val query = uri.rawQuery ?: return null
+        for (pair in query.split('&')) {
+            val idx = pair.indexOf('=')
+            if (idx == -1) continue
+            val key = pair.substring(0, idx).trim().lowercase()
+            if (key in paramKeys) {
+                val encoded = pair.substring(idx + 1).trim()
+                val decoded = try {
+                    URLDecoder.decode(encoded, "UTF-8")
+                } catch (_: Exception) {
+                    encoded
+                }
+                if (isValidHttpUrl(decoded)) {
+                    return decoded
+                }
+            }
+        }
+        return null
+    }
+
     fun extractEmbeddedWebUrl(uri: Uri): String? {
         return extractEmbeddedWebUrl(uri.toString())
     }
