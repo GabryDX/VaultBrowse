@@ -1192,7 +1192,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:layout_marginTop="8dp"
-                android:text="VaultBrowse v1.1 • 100% FOSS &amp; Sandboxed\nZero Analytics • Zero Dangerous Permissions"
+                android:text="VaultBrowse v2.1 • 100% FOSS &amp; Sandboxed\nZero Analytics • Zero Dangerous Permissions"
                 android:textColor="#64748B"
                 android:textSize="12sp"
                 android:lineSpacingExtra="3dp" />
