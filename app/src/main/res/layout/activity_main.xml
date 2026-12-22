@@ -356,7 +356,7 @@
             android:visibility="gone">
 
             <!-- Pull-to-Refresh Wrapper -->
-            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            <com.heronikostudios.vaultbrowse.SmartSwipeRefreshLayout
                 android:id="@+id/swipeRefreshLayout"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
@@ -366,7 +366,7 @@
                     android:id="@+id/webViewHolder"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
-            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+            </com.heronikostudios.vaultbrowse.SmartSwipeRefreshLayout>
 
             <!-- Loading Progress Bar -->
             <com.google.android.material.progressindicator.LinearProgressIndicator

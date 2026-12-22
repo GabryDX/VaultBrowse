@@ -813,8 +813,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupSwipeRefresh() {
+        binding.swipeRefreshLayout.isEnabled = platformManager.isPullToRefreshEnabled()
         binding.swipeRefreshLayout.setColorSchemeColors(getColor(R.color.accent))
         binding.swipeRefreshLayout.setProgressBackgroundColorSchemeColor(getColor(R.color.surface))
+        val triggerDistancePx = (128 * resources.displayMetrics.density).toInt()
+        binding.swipeRefreshLayout.setDistanceToTriggerSync(triggerDistancePx)
+        binding.swipeRefreshLayout.setSlingshotDistance(triggerDistancePx)
         binding.swipeRefreshLayout.setOnRefreshListener {
             binding.swipeRefreshLayout.performHapticFeedback(
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -2184,6 +2188,15 @@ class MainActivity : AppCompatActivity() {
             platformManager.setWebDarkModeEnabled(isChecked)
             for (tab in tabManager.tabs) {
                 applyWebDarkMode(tab.webView.settings)
+            }
+        }
+
+        sheetBinding.switchPullToRefresh.isChecked = platformManager.isPullToRefreshEnabled()
+        sheetBinding.switchPullToRefresh.setOnCheckedChangeListener { _, isChecked ->
+            platformManager.setPullToRefreshEnabled(isChecked)
+            binding.swipeRefreshLayout.isEnabled = isChecked
+            if (!isChecked) {
+                binding.swipeRefreshLayout.isRefreshing = false
             }
         }
 

@@ -37,6 +37,7 @@ class PlatformManager(private val context: Context) {
     @Volatile private var cachedAutoDismissCookieBanners: Boolean = false
     @Volatile private var cachedWebRtcBlock: Boolean = true
     @Volatile private var cachedClipboardProtection: Boolean = false
+    @Volatile private var cachedPullToRefresh: Boolean = true
     @Volatile private var cachedCustomTrackers: Set<String> = emptySet()
     @Volatile private var cachedCobaltUrl: String = DEFAULT_COBALT_INSTANCE
 
@@ -63,6 +64,7 @@ class PlatformManager(private val context: Context) {
         cachedAutoDismissCookieBanners = prefs.getBoolean(KEY_AUTO_DISMISS_COOKIE_BANNERS, false)
         cachedWebRtcBlock = prefs.getBoolean(KEY_WEBRTC_BLOCK, true)
         cachedClipboardProtection = prefs.getBoolean(KEY_CLIPBOARD_PROTECTION, false)
+        cachedPullToRefresh = prefs.getBoolean(KEY_PULL_TO_REFRESH, true)
         cachedCustomTrackers = prefs.getStringSet(KEY_CUSTOM_TRACKERS, emptySet())?.toSet() ?: emptySet()
         TrackerBlocker.setCustomTrackerDomains(cachedCustomTrackers)
         cachedCobaltUrl = prefs.getString(KEY_COBALT_INSTANCE, DEFAULT_COBALT_INSTANCE)
@@ -93,6 +95,7 @@ class PlatformManager(private val context: Context) {
         private const val KEY_AUTO_DISMISS_COOKIE_BANNERS = "pref_auto_dismiss_cookie_banners"
         private const val KEY_WEBRTC_BLOCK = "pref_webrtc_block"
         private const val KEY_CLIPBOARD_PROTECTION = "pref_clipboard_protection"
+        private const val KEY_PULL_TO_REFRESH = "pref_pull_to_refresh"
         private const val KEY_CUSTOM_TRACKERS = "pref_custom_trackers"
         private const val KEY_COBALT_INSTANCE = "pref_cobalt_instance"
         const val DEFAULT_COBALT_INSTANCE = "https://cobalt.tools"
@@ -641,6 +644,13 @@ class PlatformManager(private val context: Context) {
     fun setClipboardProtectionEnabled(enabled: Boolean) {
         cachedClipboardProtection = enabled
         prefs.edit { putBoolean(KEY_CLIPBOARD_PROTECTION, enabled) }
+    }
+
+    fun isPullToRefreshEnabled(): Boolean = cachedPullToRefresh
+
+    fun setPullToRefreshEnabled(enabled: Boolean) {
+        cachedPullToRefresh = enabled
+        prefs.edit { putBoolean(KEY_PULL_TO_REFRESH, enabled) }
     }
 
     fun getCustomTrackers(): Set<String> = cachedCustomTrackers
